@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홈 - 전북과학고 천문대</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #chat-box::-webkit-scrollbar { width: 8px; }
+        #chat-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans font-['Malgun_Gothic']">
+
+    <div id="app-header"></div> 
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="h-64 sm:h-96 bg-gray-200 w-full flex items-center justify-center border border-gray-300 mb-0">
+            <span class="text-gray-500">[ 메인 망원경 사진 자리 ]</span>
+        </div>
+
+        <div class="bg-blue-800 py-4 flex flex-col md:flex-row justify-center items-center gap-6 shadow-md border-y-4 border-blue-900 mb-8">
+            <a href="https://www.weather.go.kr/w/image/sat/gk2a.do" target="_blank" class="text-white font-bold hover:text-blue-200">📡 기상청 위성영상</a>
+            <span class="text-blue-400 hidden md:inline">|</span>
+            <a href="https://www.meteoblue.com/en/weather/outdoorsports/seeing/k%c5%admma_south-korea_6878130" target="_blank" class="text-white font-bold hover:text-blue-200">☁️ 시잉(메테오블루)</a>
+            <span class="text-blue-400 hidden md:inline">|</span>
+            <a href="https://astro.kasi.re.kr/life/pageView/7" target="_blank" class="text-white font-bold hover:text-blue-200">⭐ 한국천문연구원 천문력</a>
+        </div>
+
+<!-- 💬 실시간 채팅 게시판 영역 -->
+        <section class="bg-white border border-gray-300 shadow-sm p-6 mt-8">
+            <div class="flex justify-between items-center border-b-2 border-blue-800 pb-2 mb-4">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">💬 실시간 관측 현황톡</h2>
+                <!-- 관리자 전용 메뉴 버튼 -->
+                <a href="admin.html" id="admin-btn" class="hidden bg-red-600 text-white text-sm font-bold px-3 py-1 rounded hover:bg-red-700">⚙️ 회원 관리</a>
+            </div>
+
+            <!-- 🔒 비로그인 시 보여줄 안내 화면 (채팅 내용 완전 숨김) -->
+            <div id="login-prompt" class="text-center bg-gray-50 border border-gray-200 py-16 text-gray-600 font-bold">
+                <span class="text-4xl block mb-2">🔒</span>
+                실시간 관측 현황톡은 <a href="login.html" class="text-blue-600 underline hover:text-blue-800">로그인</a> 후 이용할 수 있습니다.
+            </div>
+
+            <!-- 🔓 로그인 시 보여줄 실제 채팅 영역 (기본적으로 숨겨짐) -->
+            <div id="chat-content" class="hidden">
+                <!-- 📌 고정 메시지 (공지사항) 영역 -->
+                <div id="pinned-message-area" class="hidden bg-blue-50 border border-blue-200 p-3 mb-4 rounded text-sm text-blue-900 font-bold flex justify-between items-center">
+                    <span id="pinned-text">📌 공지사항을 불러오는 중...</span>
+                    <button id="unpin-btn" onclick="unpinMessage()" class="hidden text-xs bg-gray-300 text-gray-700 px-2 py-1 rounded hover:bg-gray-400">고정 해제</button>
+                </div>
+                
+                <!-- 채팅 박스 -->
+                <div id="chat-box" class="h-80 overflow-y-auto bg-gray-50 border border-gray-200 p-4 mb-4 flex flex-col gap-3"></div>
+
+                <!-- 채팅 입력 폼 -->
+                <div id="chat-input-area" class="flex gap-2">
+                    <input type="text" id="chat-input" class="flex-1 p-3 border border-gray-300 focus:outline-blue-500" placeholder="메시지를 입력하세요 (엔터키로 전송)">
+                    <button id="send-btn" class="bg-blue-800 text-white font-bold px-6 py-2 hover:bg-blue-900 transition">전송</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="app-footer"></div>
+    <script src="layout.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, deleteDoc, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpSd1Bgyk0ptSvTni8QXtqvjlH_wRkdQ0",
+            authDomain: "jbsh-observatory.firebaseapp.com",
+            projectId: "jbsh-observatory",
+            storageBucket: "jbsh-observatory.firebasestorage.app",
+            messagingSenderId: "431809006696",
+            appId: "1:431809006696:web:db09b571c4a51e2c4fffdd"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // 관리자 이메일 설정 (꼭 본인 이메일로 큰따옴표 안에 작성하세요!)
+        const ADMIN_EMAIL = "jbsh.star.friends@gmail.com"; 
+        
+        let currentUser = null;
+        let isAdmin = false;
+        let currentUserNickname = "익명";
+        let isBanned = false;
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                isAdmin = (user.email === ADMIN_EMAIL);
+                
+                // 유저 정보 가져오기
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    currentUserNickname = userData.nickname || user.email.split('@')[0];
+                    isBanned = userData.banned === true;
+                }
+
+                // 로그인 완료 시: 자물쇠 화면 숨기고 채팅 영역 전체 표시
+                document.getElementById('login-prompt').classList.add('hidden');
+                document.getElementById('chat-content').classList.remove('hidden');
+
+                if (isBanned) {
+                    document.getElementById('chat-input-area').innerHTML = "<span class='text-red-600 font-bold p-3'>차단된 계정입니다. 채팅을 입력할 수 없습니다.</span>";
+                }
+
+                if (isAdmin) {
+                    document.getElementById('admin-btn').classList.remove('hidden');
+                    document.getElementById('unpin-btn').classList.remove('hidden');
+                }
+            } else {
+                // 비로그인 시: 채팅 영역 전체 숨기고 자물쇠 화면 표시
+                currentUser = null;
+                isAdmin = false;
+                document.getElementById('chat-content').classList.add('hidden');
+                document.getElementById('login-prompt').classList.remove('hidden');
+                document.getElementById('admin-btn').classList.add('hidden');
+            }
+        });
+
+        // (이하 고정 메시지 로드, 채팅 로드, 전송, 관리자 기능 스크립트는 이전과 동일하게 유지하시면 됩니다)
+        
+        // 고정 메시지(공지사항) 실시간 로드
+        onSnapshot(doc(db, "system", "pinnedChat"), (docSnap) => {
+            const pinnedArea = document.getElementById('pinned-message-area');
+            const pinnedText = document.getElementById('pinned-text');
+            if (docSnap.exists() && docSnap.data().text) {
+                pinnedArea.classList.remove('hidden');
+                pinnedText.innerText = `📌 공지: ${docSnap.data().text} (by ${docSnap.data().author})`;
+            } else {
+                pinnedArea.classList.add('hidden');
+            }
+        });
+
+        // 실시간 채팅 불러오기
+        const chatBox = document.getElementById('chat-box');
+        const q = query(collection(db, "chats"), orderBy("timestamp", "asc"), limit(50));
+
+        onSnapshot(q, (snapshot) => {
+            chatBox.innerHTML = ''; 
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const chatId = docSnap.id;
+                const time = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+                
+                let adminControls = '';
+                if (isAdmin) {
+                    adminControls = `
+                        <div class="mt-2 text-right">
+                            <button onclick="pinMessage('${data.text}', '${data.nickname}')" class="text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded mr-1 hover:bg-blue-200">📌 상단 고정</button>
+                            <button onclick="deleteMessage('${chatId}')" class="text-xs text-red-600 bg-red-100 px-2 py-1 rounded hover:bg-red-200">🗑️ 삭제</button>
+                        </div>
+                    `;
+                }
+
+                const msgDiv = document.createElement('div');
+                msgDiv.className = "bg-white p-3 rounded shadow-sm border border-gray-100 text-sm";
+                msgDiv.innerHTML = `
+                    <span class="font-bold text-blue-800 mr-2">${data.nickname || '익명'}</span>
+                    <span class="text-gray-800">${data.text}</span>
+                    <span class="text-xs text-gray-400 ml-2 float-right mt-1">${time}</span>
+                    ${adminControls}
+                `;
+                chatBox.appendChild(msgDiv);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        // 메시지 전송 기능
+        window.sendMessage = async function() {
+            const chatInput = document.getElementById('chat-input');
+            const text = chatInput.value.trim();
+            if (!text || !currentUser || isBanned) return;
+            chatInput.value = ''; 
+            
+            await addDoc(collection(db, "chats"), {
+                text: text,
+                userEmail: currentUser.email,
+                nickname: currentUserNickname,
+                timestamp: serverTimestamp()
+            });
+        }
+
+        document.getElementById('send-btn').addEventListener('click', sendMessage);
+        document.getElementById('chat-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        // 관리자 전용 기능들
+        window.deleteMessage = async function(chatId) {
+            if(confirm("이 메시지를 삭제하시겠습니까?")) {
+                await deleteDoc(doc(db, "chats", chatId));
+            }
+        }
+
+        window.pinMessage = async function(text, author) {
+            if(confirm("이 메시지를 상단 공지로 고정하시겠습니까?")) {
+                await setDoc(doc(db, "system", "pinnedChat"), { text: text, author: author });
+            }
+        }
+
+        window.unpinMessage = async function() {
+            await setDoc(doc(db, "system", "pinnedChat"), { text: "", author: "" });
+        }
+    </script>
+</body>
+</html>

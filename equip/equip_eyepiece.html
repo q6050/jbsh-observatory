@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>접안렌즈 및 부속품 - 장비 정보</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+    <div id="app-header"></div> 
+
+    <main class="max-w-6xl mx-auto px-4 py-12 min-h-screen">
+        <!-- 페이지 제목 -->
+        <h2 class="text-3xl font-light text-center text-gray-500 tracking-wide mb-12">접안렌즈 및 부속품</h2>
+        
+        <!-- 아이템 그리드 (반응형: 모바일 2칸, 태블릿 3칸, PC 4칸) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            
+            <!-- 아이템 1 -->
+            <div class="flex flex-col items-center">
+                <div class="bg-gray-100 w-full h-48 flex items-center justify-center mb-4 shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <span class="text-gray-400 text-sm">[사진]</span>
+                </div>
+                <h3 class="font-bold text-xs mb-1">PENTAX XW-30</h3>
+                <p class="text-xs text-gray-500">총 2개</p>
+            </div>
+
+            <!-- 아이템 2 -->
+            <div class="flex flex-col items-center">
+                <div class="bg-gray-100 w-full h-48 flex items-center justify-center mb-4 shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <span class="text-gray-400 text-sm">[사진]</span>
+                </div>
+                <h3 class="font-bold text-xs mb-1">PENTAX XW-23</h3>
+                <p class="text-xs text-gray-500">총 1개</p>
+            </div>
+
+            <!-- 아이템 3 -->
+            <div class="flex flex-col items-center">
+                <div class="bg-gray-100 w-full h-48 flex items-center justify-center mb-4 shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <span class="text-gray-400 text-sm">[사진]</span>
+                </div>
+                <h3 class="font-bold text-xs mb-1">PENTAX XW-20</h3>
+                <p class="text-xs text-gray-500">총 2개</p>
+            </div>
+
+            <!-- 아이템 4 -->
+            <div class="flex flex-col items-center">
+                <div class="bg-gray-100 w-full h-48 flex items-center justify-center mb-4 shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <span class="text-gray-400 text-sm">[사진]</span>
+                </div>
+                <h3 class="font-bold text-xs mb-1">PENTAX XW-14</h3>
+                <p class="text-xs text-gray-500">총 3개</p>
+            </div>
+
+            <!-- 추가 아이템들을 같은 형식으로 아래에 계속 붙여넣으시면 됩니다 -->
+            
+        </div>
+    </main>
+
+    <div id="app-footer"></div>
+    <script src="layout.js"></script>
+</body>
+</html>

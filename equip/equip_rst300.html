@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RST-300 + ASI2600MC Air 하드웨어 매뉴얼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+
+    <!-- layout.js에서 헤더를 불러올 자리 -->
+    <div id="app-header"></div>
+
+    <!-- 메인 본문 영역 -->
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- 상단: 장비 사진 및 목차 -->
+        <section class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- RST-300 이미지 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full aspect-square bg-gray-100 flex items-center justify-center mb-4 rounded-lg overflow-hidden">
+                        <!-- 실제 이미지 경로로 수정하세요 -->
+                        <img src="https://via.placeholder.com/400x400?text=RST-300+Image" alt="RST-300" class="object-cover w-full h-full">
+                    </div>
+                    <button class="w-full py-2 border border-gray-300 rounded text-sm text-gray-700 hover:bg-gray-50">Rainbow Astro RST-300 정보</button>
+                </div>
+                <!-- ASI2600MC Air 이미지 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full aspect-square bg-gray-100 flex items-center justify-center mb-4 rounded-lg overflow-hidden">
+                        <!-- 실제 이미지 경로로 수정하세요 -->
+                        <img src="https://via.placeholder.com/400x400?text=ASI2600MC+Air+Image" alt="ASI2600MC Air" class="object-cover w-full h-full">
+                    </div>
+                    <button class="w-full py-2 border border-gray-300 rounded text-sm text-gray-700 hover:bg-gray-50">ZWO ASI2600MC Air 정보</button>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <ul class="space-y-3 text-sm text-gray-800 underline underline-offset-4">
+                    <li><a href="#section-1" class="hover:text-blue-600">1. 준비물</a></li>
+                    <li><a href="#section-2" class="hover:text-blue-600">2. ASI2600MC Air 세팅</a></li>
+                    <li><a href="#section-3" class="hover:text-blue-600">3. 경통과 RST-300에 ASI2600MC Air 연결</a></li>
+                    <li><a href="#section-4" class="hover:text-blue-600">4. ASIAIR 초기 설정</a></li>
+                    <li><a href="#section-5" class="hover:text-blue-600">5. 초점 맞추기</a></li>
+                    <li><a href="#section-6" class="hover:text-blue-600">6. 가이딩</a></li>
+                    <li><a href="#section-7" class="hover:text-blue-600">7. 촬영</a></li>
+                    <li class="pt-2 no-underline text-gray-500 font-bold">RST-300 + ASI2600MC Air</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 1. 준비물 -->
+        <section id="section-1" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">1. 준비물</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">12V 5A 직류전원장치</p></div>
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">AC 파워 케이블</p></div>
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">2인치 연결 어댑터</p></div>
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">2인치 연장 어댑터</p></div>
+                
+                <div class="text-center"><div class="aspect-square bg-red-500 flex items-center justify-center text-white font-bold text-xl mb-2">ASIAIR</div><p class="text-sm">ASIAIR가 설치된 전자기기</p></div>
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">USB B타입 케이블</p></div>
+                <div class="text-center"><div class="aspect-square bg-gray-200 mb-2"></div><p class="text-sm">ASI 2600MC Air</p></div>
+                <div class="text-center"><div class="aspect-square bg-black mb-2"></div><p class="text-sm">안테나</p></div>
+            </div>
+        </section>
+
+        <!-- 2. ASI2600MC Air 세팅 -->
+        <section id="section-2" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">2. ASI2600MC Air 세팅</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 mb-12">
+                <!-- 줄 1 -->
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">AC 파워 케이블을 준비합니다.</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">AC 파워 케이블을 고정대 틈 사이로 넣습니다. 고정대가 없는 피어에서는 바로 직류전원장치와 연결하면 됩니다.</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">위 사진과 같이 직류전원장치와 연결합니다. (올바르게 연결된 모습입니다.)</p></div>
+                
+                <!-- 줄 2 -->
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">박스에서 보관되어 있는 ASI2600MC Air를 꺼냅니다.</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">안테나는 박스 하단 한쪽에 보관되어 있습니다.</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">ASI2600MC Air의 센서 보호 캡을 제거합니다. 제거한 캡은 잘 보이고 안전한 곳에 보관해 둡니다.</p></div>
+                
+                <!-- 줄 3 -->
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600 font-bold text-green-600 text-center">가이드 센서 / 메인 센서</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600 font-bold text-yellow-500 text-center">가이드 센서 초점 조절나사</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600 font-bold text-green-500 text-center">안테나 연결부 / 와이파이 정보</p></div>
+
+                <!-- 줄 4 -->
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">ASI2600MC Air에 2인치 연결 어댑터를 연결합니다.</p></div>
+                <div><div class="aspect-square bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">2인치 연결 어댑터에 2인치 연장 어댑터를 경통에 맞는 개수로 연결합니다.</p></div>
+                <div class="flex flex-col items-center justify-center text-center p-4 bg-yellow-50 rounded">
+                    <p class="font-bold text-yellow-600 mb-3">💡 경통에 따른 연장통 개수 💡</p>
+                    <p class="text-sm mb-1">CDK12.5: 연장통 1개</p>
+                    <p class="text-sm mb-1">TOA-150: 연장통 2개</p>
+                    <p class="text-sm mb-1">태양 망원경: 연장통 1개</p>
+                    <p class="text-sm font-bold text-red-500 mt-2 bg-red-100 px-2 py-1 rounded">뉴턴 망원경: 장착 불가(초점거리 안 나옴)</p>
+                    <p class="text-xs text-gray-500 mt-2">(연장통의 개수가 다른 이유는 각 경통 마다 초점거리가 다르기 때문입니다)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 경통과 RST-300 연결 -->
+        <section id="section-3" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">3. 경통과 RST-300에 ASI2600MC Air 연결</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 mb-6">
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">표시된 나사를 적당히 풀고 직각 프리즘을 제거합니다. (CDK12.5)</p></div>
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">2인치 연장부에 ASI2600MC Air를 연결하고 나사를 잘 조여줍니다.</p></div>
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">ASI2600MC Air에 직류전원장치의 케이블, USB B타입 케이블, 안테나를 연결해 줍니다. 자동으로 전원이 켜집니다.</p></div>
+            </div>
+            <p class="text-center text-sm font-bold text-yellow-600 mt-8">💡 다른 경통에 연결할 경우에도 나사의 위치를 잘 확인하고 위와 같이 진행해 주시면 됩니다.</p>
+        </section>
+
+        <!-- 4. ASIAIR 초기 설정 -->
+        <section id="section-4" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">4. ASIAIR 초기 설정</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 mb-8">
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">ASIAIR가 설치된 전자기기에서 ASI2600MC Air 본체에 적혀있는 이름의 와이파이를 접속합니다.</p></div>
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">ASIAIR를 실행시킨 뒤, Enter Device 버튼을 클릭합니다.</p></div>
+                <div><div class="aspect-[4/3] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">Mount는 RainbowAstro RST/MC700GE를 선택하고 초점거리는 아래 정보와 같이 입력합니다.</p></div>
+            </div>
+            <div class="flex flex-col items-center justify-center text-center p-6">
+                <p class="font-bold text-yellow-600 mb-4">💡 경통에 따른 초점거리 💡</p>
+                <p class="text-base mb-2">CDK12.5: 2541 mm</p>
+                <p class="text-base mb-2">TOA-150: 1100 mm</p>
+                <p class="text-base mb-4">태양 망원경: 900 mm</p>
+                <p class="text-xs text-gray-500">(초점거리를 정확히 입력하지 않을 경우, 오류 및 오차가 발생할 수 있습니다)</p>
+            </div>
+        </section>
+
+        <!-- 5. 초점 맞추기 -->
+        <section id="section-5" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">5. 초점 맞추기</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 mb-8">
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">자오선 부근에 있는 밝은 별로 고투합니다. (카펠라, 시리우스, 베텔게우스, 리겔 등)</p></div>
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">고투가 완료되면 자동으로 플레이트 솔빙이 진행되는데, 초점이 잘 맞은 상황이 아니라면 위 사진과 같이 실패하게 됩니다. 이때에는 Stop 버튼을 눌러 취소해 줍니다.</p></div>
+                
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">Focus 모드에서 초점을 맞춰줍니다. <span class="text-red-500 font-bold">(상황과 대상에 맞춰서 노출 시간을 알맞게 변경해야 합니다!)</span> 초점을 맞춘 후에는 다시 한번 고투를 진행하여 플레이트 솔빙이 잘 되는지 확인합니다.</p></div>
+                <div class="flex gap-4">
+                    <div class="w-1/2 aspect-square bg-gray-200"></div>
+                    <div class="w-1/2 flex flex-col justify-center">
+                        <p class="font-bold text-yellow-600 text-sm mb-2">💡 초점 잘 맞추는 팁</p>
+                        <p class="text-xs text-blue-600 font-bold mb-2">Peak 값이 가장 낮아지는 지점을 찾습니다.</p>
+                        <p class="text-xs text-blue-600 font-bold mb-4">반사망원경의 경우, 십자상이 가장 또렷하게 보이는 지점을 찾아도 됩니다.</p>
+                        <p class="text-xs text-gray-600">CDK12.5의 경우 모터식 초점조절기를 가지고 있으므로 컨트롤러를 사용해야 합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 가이딩 -->
+        <section id="section-6" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">6. 가이딩</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 mb-8">
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이드 모드에 들어간 뒤, 새로고침 버튼을 클릭하여 가이드 센서를 작동시킵니다. 캘리브레이션 설정 버튼을 클릭하고 기존 데이터가 남아있다면 삭제해 줍니다.</p></div>
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이드 별을 클릭해서 지정해 줍니다. 포화되지 않고 적당히 밝은 별이 가이드 별로 적합합니다.</p></div>
+                
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이드 센서 초점 조절나사를 통해 가이드 센서의 초점을 맞춰줍니다. 마찬가지로 Peak 값을 확인하며 가장 낮아지는 지점을 찾으면 됩니다.</p></div>
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이드 시작 버튼을 클릭하면 자동으로 캘리브레이션을 진행합니다.</p></div>
+
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이딩 초기에는 적경(RA), 적위(Dec) 오차가 커질 수 있습니다.</p></div>
+                <div><div class="aspect-[16/9] bg-gray-200 mb-3"></div><p class="text-xs text-gray-600">가이딩이 안정화된 모습입니다.</p></div>
+            </div>
+        </section>
+
+        <!-- 7. 촬영 -->
+        <section id="section-7" class="mb-16">
+            <div class="w-full bg-[#1a1c4b] text-white py-3 px-6 font-bold mb-8">7. 촬영</div>
+            <div class="px-4 text-sm text-gray-700 leading-relaxed mb-12">
+                이제 ASIAIR의 다양한 기능을 활용하여 원하는 천체를 촬영하면 됩니다. 중간중간 가이딩에 문제는 없는지, 대상이 장애물에 가리지는 않는지 등등 촬영에 영향을 주는 요소를 확인해 주시면 좋습니다.
+            </div>
+            
+            <div class="flex justify-center mb-16">
+                <button class="bg-[#1a1c4b] text-white px-12 py-3 rounded-sm font-bold text-sm hover:bg-blue-900 transition">ASIAIR의 자세한 설명은 여기로</button>
+            </div>
+
+            <!-- 하단 정보 -->
+            <div class="text-center pt-8 border-t border-gray-200">
+                <h2 class="text-3xl text-gray-300 font-light mb-2">RST-300 + ASI2600MC Air</h2>
+                <p class="text-gray-500 font-bold">사용설명서</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout.js에서 푸터를 불러올 자리 -->
+    <div id="app-footer"></div>
+
+    <!-- layout.js 연결 스크립트 (경로는 상황에 맞게 수정) -->
+    <script src="layout.js"></script>
+</body>
+</html>

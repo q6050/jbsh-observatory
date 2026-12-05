@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 관리(Admin) - 전북과학고 천문대</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans font-['Malgun_Gothic'] min-h-screen">
+
+    <div id="app-header"></div> 
+
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        <div class="flex justify-between items-end border-b-4 border-red-700 pb-2 mb-6">
+            <h2 class="text-3xl font-extrabold text-gray-900">⚙️ 관리자 대시보드</h2>
+            <p class="text-red-600 font-bold text-sm">※ 관리자 계정으로 접속 중입니다.</p>
+        </div>
+        
+        <div class="bg-white border border-gray-300 shadow-md p-6">
+            <h3 class="text-xl font-bold mb-4">가입된 유저 목록</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700 border-b-2 border-gray-300">
+                            <th class="p-3">이메일</th>
+                            <th class="p-3">현재 닉네임</th>
+                            <th class="p-3 text-center">승인 상태</th>
+                            <th class="p-3 text-center">차단(강퇴)</th>
+                            <th class="p-3 text-center">관리 조작</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list" class="text-sm">
+                        <tr><td colspan="5" class="text-center p-6 text-gray-500">유저 목록을 불러오는 중입니다...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="layout.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpSd1Bgyk0ptSvTni8QXtqvjlH_wRkdQ0",
+            authDomain: "jbsh-observatory.firebaseapp.com",
+            projectId: "jbsh-observatory",
+            storageBucket: "jbsh-observatory.firebasestorage.app",
+            messagingSenderId: "431809006696",
+            appId: "1:431809006696:web:db09b571c4a51e2c4fffdd"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // 🔥 index.html에 적은 이메일과 똑같이 맞춰주세요!
+        const ADMIN_EMAIL = "jbsh.star.friends@gmail.com"; 
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user || user.email !== ADMIN_EMAIL) {
+                alert("접근 권한이 없습니다. 관리자 계정으로 로그인해주세요.");
+                window.location.href = "index.html";
+                return;
+            }
+            loadUsers();
+        });
+
+        async function loadUsers() {
+            const tbody = document.getElementById('user-list');
+            tbody.innerHTML = '';
+            
+            const querySnapshot = await getDocs(collection(db, "users"));
+            querySnapshot.forEach((userDoc) => {
+                const uid = userDoc.id;
+                const data = userDoc.data();
+                const nickname = data.nickname || data.email.split('@')[0];
+                const isApproved = data.approved === true;
+                const isBanned = data.banned === true;
+
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-gray-200 hover:bg-gray-50";
+                tr.innerHTML = `
+                    <td class="p-3 text-gray-800 font-medium">${data.email}</td>
+                    <td class="p-3">
+                        <input type="text" id="nick-${uid}" value="${nickname}" class="border border-gray-300 p-1 w-24 text-sm focus:outline-blue-500">
+                    </td>
+                    <td class="p-3 text-center">
+                        <button onclick="toggleApprove('${uid}', ${isApproved})" class="${isApproved ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'} px-2 py-1 rounded text-xs font-bold">
+                            ${isApproved ? '승인됨' : '대기중'}
+                        </button>
+                    </td>
+                    <td class="p-3 text-center">
+                        <button onclick="toggleBan('${uid}', ${isBanned})" class="${isBanned ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-600'} px-2 py-1 rounded text-xs font-bold">
+                            ${isBanned ? '차단됨' : '정상'}
+                        </button>
+                    </td>
+                    <td class="p-3 text-center">
+                        <button onclick="updateNickname('${uid}')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold hover:bg-blue-700">별명 저장</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.toggleApprove = async function(uid, currentStatus) {
+            await updateDoc(doc(db, "users", uid), { approved: !currentStatus });
+            loadUsers();
+        }
+
+        window.toggleBan = async function(uid, currentStatus) {
+            if(confirm(currentStatus ? "차단을 해제하시겠습니까?" : "이 유저를 강퇴(차단)하여 채팅을 막으시겠습니까?")) {
+                await updateDoc(doc(db, "users", uid), { banned: !currentStatus });
+                loadUsers();
+            }
+        }
+
+        window.updateNickname = async function(uid) {
+            const newNick = document.getElementById(`nick-${uid}`).value;
+            await updateDoc(doc(db, "users", uid), { nickname: newNick });
+            alert("별명이 변경되었습니다.");
+        }
+    </script>
+</body>
+</html>
